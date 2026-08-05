@@ -10,8 +10,8 @@ const options = program.opts();
 const PORT_NUMBER = options.port || 4416;
 
 const httpServer = express();
-httpServer.use(express.json());
-httpServer.use(express.urlencoded({ extended: true }));
+httpServer.use(express.json({ limit: '8mb' }));
+httpServer.use(express.urlencoded({ limit: '8mb', extended: true }));
 
 httpServer
     .listen(
