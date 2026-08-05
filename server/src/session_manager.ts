@@ -458,6 +458,7 @@ export class SessionManager {
         disableTlsVerification: boolean = false,
         challenge: ChallengeData | undefined = undefined,
         innertubeContext?: InnertubeContext,
+        webConfig?: object,
     ): Promise<YoutubeSessionData> {
         this.cleanupCaches();
 
@@ -502,6 +503,11 @@ export class SessionManager {
         if (!contentBinding) throw new Error("Unable to generate visitor data");
 
         if (!innertubeContext) innertubeContext = innertube?.session.context;
+
+        globalThis.window.yt = { config_: webConfig };
+
+        // XXX: mutating global state like this doesn't seem right to me...
+        Object.assign(globalThis, { yt: globalThis.window.yt });
 
         const bgConfig: BgConfig = {
             fetch: bgFetch,

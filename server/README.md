@@ -18,6 +18,7 @@ If you are interested in using the script/server standalone for generating your 
         - `disable_tls_verification`: boolean, when set to true, disables TLS certificate verification. (optional)
         - `innertube_context`: object, the innertube context to be sent in the innertube request in case `challenge` is not present. Note that when available, the public IP in the innertube context is used as the cache key for POTs. (optional)
         - `source_address`: string, the cient-side IP address to bind to. (optional)
+        - `web_config`: object, the web config associated with the BotGuard challenge (optional)
     - Returns a JSON:
         - `poToken`: The POT.
         - `contentBinding`: The generated or passed [content binding](#content-binding).

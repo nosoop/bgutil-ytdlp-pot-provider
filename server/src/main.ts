@@ -93,6 +93,7 @@ httpServer.post("/get_pot", async (request, response) => {
             disableTlsVerification,
             body.challenge,
             body.innertube_context,
+            body.web_config,
         );
 
         response.send(sessionData);
