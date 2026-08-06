@@ -291,7 +291,12 @@ export class SessionManager {
         bgConfig: BgConfig,
         challenge?: ChallengeData,
         innertubeContext?: InnertubeContext,
+        webConfig?: object,
     ): Promise<TokenMinter> {
+        // XXX: mutating global state like this doesn't seem right to me...
+        bgConfig.globalObj.window.yt = { config_: webConfig };
+        Object.assign(bgConfig.globalObj, { yt: bgConfig.globalObj.window.yt });
+
         const descrambledChallenge = await this.getDescrambledChallenge(
             bgConfig,
             challenge,
@@ -504,11 +509,6 @@ export class SessionManager {
 
         if (!innertubeContext) innertubeContext = innertube?.session.context;
 
-        globalThis.window.yt = { config_: webConfig };
-
-        // XXX: mutating global state like this doesn't seem right to me...
-        Object.assign(globalThis, { yt: globalThis.window.yt });
-
         const bgConfig: BgConfig = {
             fetch: bgFetch,
             globalObj: globalThis,
@@ -537,6 +537,7 @@ export class SessionManager {
                         bgConfig,
                         challenge,
                         innertubeContext,
+                        webConfig,
                     );
                 }
                 return await this.tryMintPOT(contentBinding, tokenMinter);
@@ -548,6 +549,7 @@ export class SessionManager {
             bgConfig,
             challenge,
             innertubeContext,
+            webConfig,
         );
         return await this.tryMintPOT(contentBinding, tokenMinter);
     }
